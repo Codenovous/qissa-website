@@ -1,0 +1,62 @@
+.hero { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; overflow: hidden; padding: calc(var(--nav-h) + 30px) 20px 28px; position: relative; }
+.hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(5,8,30,.65) 100%); pointer-events: none; }
+/* width tracks viewport height too, so logo + tagline + buttons fit above the fold on short screens */
+.hero-inner { position: relative; z-index: 2; width: clamp(250px, calc((100svh - 480px) * 1.45), min(560px, 92vw)); }
+.hero-arch { position: absolute; inset: -9% -14% -4%; width: 128%; height: 113%; color: var(--gold); opacity: .9; overflow: visible; }
+.hero-logo { width: 78%; height: auto; margin: 4% auto 0; filter: drop-shadow(0 8px 24px rgba(0,0,0,.45)); animation: q-rise 1.6s var(--ease) both; }
+.hero .zhname { font-weight: 600; font-size: clamp(1.3rem, 2.4vw, 1.7rem); letter-spacing: .6em; padding-left: .6em; margin: 18px 0 4px; animation: q-rise 1.6s .2s var(--ease) both; }
+.hero .tag { font: 600 clamp(.62rem, 1.2vw, .78rem)/2.1 var(--font-caps); letter-spacing: .34em; text-transform: uppercase; margin: 0; animation: q-rise 1.6s .35s var(--ease) both; }
+.hero .tag .tag-sub { display: block; font-weight: 400; letter-spacing: .3em; color: var(--gold-light); text-transform: none; }
+.hero .tag .tag-zh-main { font-size: 1.5em; letter-spacing: .3em; }
+.hero .ctas { justify-content: center; margin-top: 30px; animation: q-rise 1.6s .5s var(--ease) both; }
+/* in normal flow below the arch, so it can never collide with the buttons */
+.scroll-cue { position: relative; margin-top: clamp(36px, 6vh, 64px); z-index: 2; font: .62rem var(--font-caps); letter-spacing: .4em; color: var(--gold); display: grid; justify-items: center; gap: 8px; text-transform: uppercase; }
+.scroll-cue::after { content: ""; width: 1px; height: 38px; background: linear-gradient(var(--gold), transparent); animation: q-drip 2.2s infinite; }
+@keyframes q-drip { 0% { transform: scaleY(0); transform-origin: top } 50% { transform: scaleY(1); transform-origin: top } 51% { transform-origin: bottom } 100% { transform: scaleY(0); transform-origin: bottom } }
+@keyframes q-rise { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: none } }
+.corner { position: absolute; width: clamp(60px, 10vw, 140px); height: clamp(60px, 10vw, 140px); color: var(--gold); opacity: .7; z-index: 1; }
+.corner.tl { top: calc(var(--nav-h) + 14px); left: 20px; } .corner.tr { top: calc(var(--nav-h) + 14px); right: 20px; transform: scaleX(-1); }
+.corner.bl { bottom: 20px; left: 20px; transform: scaleY(-1); } .corner.br { bottom: 20px; right: 20px; transform: scale(-1); }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(30px, 6vw, 90px); align-items: center; }
+.big-h { font: 400 clamp(2rem, 4vw, 3.2rem)/1.08 var(--font-display); margin: 14px 0 22px; }
+.big-h em { color: var(--accent); }
+.home-story p, .private-band p { font-size: 1.12rem; line-height: 1.75; color: var(--ink-soft); margin: 0 0 1.1em; }
+.soft { font-size: 1.1rem; line-height: 1.7; color: rgba(246,237,219,.82); }
+.center { text-align: center; margin-top: 48px; }
+
+.dishes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.dcard { text-align: center; }
+.dcard .arch-frame { margin-bottom: 22px; transition: transform .6s var(--ease); }
+.dcard:hover .arch-frame { transform: translateY(-8px); }
+.dcard h3 { font: 500 1.5rem/1.15 var(--font-display); margin: 0; }
+.dcard h3 i { font-size: .75em; }
+.dcard .dz-name { color: var(--gold); font-size: .85rem; letter-spacing: .12em; margin: 6px 0 10px; display: block; }
+.dcard p { color: rgba(246,237,219,.75); font-size: 1rem; line-height: 1.55; margin: 0 0 12px; }
+.dcard .price { font: 600 1.1rem var(--font-display); color: var(--gold-light); }
+.dcard .price small { font: .6rem var(--font-caps); letter-spacing: .2em; margin-right: 6px; }
+
+.rit { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid rgba(154,118,49,.45); }
+.rit article { padding: 40px 34px; text-align: center; }
+.rit article + article { border-left: 1px solid rgba(154,118,49,.45); }
+.rit .num { font: 400 3.4rem/1 var(--font-display); color: var(--gold-dark); }
+.rit h3 { font: 500 1.7rem var(--font-display); margin: 10px 0 2px; }
+.rit .sub { color: var(--accent); letter-spacing: .3em; font-size: .85rem; font-family: var(--font-zh); }
+.rit p { color: var(--ink-soft); font-size: 1.05rem; line-height: 1.65; }
+
+.teaser { overflow: hidden; }
+.closed-book { perspective: 1800px; display: grid; place-items: center; }
+.closed-book a { display: block; width: min(340px, 78vw); aspect-ratio: .72; position: relative; transform-style: preserve-3d; transform: rotateY(-18deg) rotateX(4deg); transition: transform .9s var(--ease); }
+.closed-book a:hover { transform: rotateY(-4deg) translateY(-6px); }
+.closed-book .cov { position: absolute; inset: 0; border: 1px solid var(--gold); box-shadow: 30px 30px 60px rgba(0,0,0,.5), inset 0 0 0 6px var(--royal), inset 0 0 0 7px rgba(201,162,74,.6); display: grid; place-items: center; transform-origin: left center; transition: transform 1s var(--ease); }
+.closed-book a:hover .cov { transform: rotateY(-22deg); }
+.closed-book .cov img { width: 62%; height: auto; }
+.closed-book .pages { position: absolute; inset: 4px 0 4px 6px; background: repeating-linear-gradient(90deg, #efe4cb 0 2px, #e2d3b1 2px 3px); transform: translateZ(-8px); }
+.chapters { list-style: none; padding: 0; margin: 24px 0 32px; columns: 2; }
+.chapters li { font: 1.15rem var(--font-display); padding: 6px 0; break-inside: avoid; }
+.chapters li span { color: var(--gold); font-size: .8rem; margin-left: 8px; letter-spacing: .1em; }
+.private-band .arch-frame.wide { aspect-ratio: 4/3.4; }
+
+@media (max-width: 960px) { .dishes { grid-template-columns: repeat(2, 1fr); } .grid2 { grid-template-columns: 1fr; } .home-story .arch-frame, .private-band .arch-frame { max-width: 420px; width: 100%; margin-inline: auto; } }
+@media (max-width: 860px) { .rit { grid-template-columns: 1fr; } .rit article + article { border-left: 0; border-top: 1px solid rgba(154,118,49,.45); } }
+@media (max-width: 520px) { .dishes { grid-template-columns: 1fr; max-width: 320px; margin-inline: auto; } .chapters { columns: 1; } }
