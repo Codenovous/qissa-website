@@ -39,7 +39,7 @@ export const SITE = {
   /** Google Maps share link for "Get directions" */
   mapLink: "https://maps.app.goo.gl/bb2GeSMQ11wEvicW6" as string | null,
   /** International format, e.g. "+853 2888 0000" */
-  phone: null as string | null,
+  phone: "+853 6220 8101" as string | null,
   /** Digits only with country code, e.g. "85366000000" — used for wa.me links */
   whatsapp: null as string | null,
   email: null as string | null,
