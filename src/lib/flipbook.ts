@@ -17,9 +17,19 @@ export type BookLabels = {
   formatPage: (a: number, total: number) => string;
 };
 type Page = { html: string; label: string; section?: string; items?: string[]; key?: string; contents?: boolean };
-type Leaf = HTMLDivElement & { _t?: number };
+type Leaf = HTMLDivElement & { _t?: number; _s?: number };
 
 const DUR = 950;
+
+/** inverse of the symmetric ease-in-out used for turns (approximated by smoothstep): eased progress → time fraction */
+function easeInv(y: number) {
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 20; i++) {
+    const m = (lo + hi) / 2;
+    if (3 * m * m - 2 * m * m * m < y) lo = m; else hi = m;
+  }
+  return (lo + hi) / 2;
+}
 
 export function createFlipBook(opts: {
   root: HTMLElement; stage: HTMLElement; book: HTMLElement; measure: HTMLElement;
@@ -35,6 +45,19 @@ export function createFlipBook(opts: {
   };
   let zTop = 1000;
   let suppressClick = false;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /** show exactly one face of a leaf */
+  const setSide = (leaf: Leaf, back: boolean) => {
+    leaf.classList.toggle("side-back", back);
+    leaf.classList.toggle("side-front", !back);
+  };
+  /** swap the visible face when the turn passes 90° */
+  const sideAt = (leaf: Leaf, back: boolean, ms: number) => {
+    window.clearTimeout(leaf._s);
+    if (reduceMotion || ms <= 0) setSide(leaf, back);
+    else leaf._s = window.setTimeout(() => setSide(leaf, back), ms);
+  };
 
   /* ---------------- templates ---------------- */
   const head = () => `
@@ -190,7 +213,7 @@ export function createFlipBook(opts: {
         : P.map((p) => [p.html, verso]);
     pairs.forEach(([f, b], i) => {
       const leaf = document.createElement("div") as Leaf;
-      leaf.className = "leaf";
+      leaf.className = "leaf side-front";
       leaf.innerHTML = `<div class="face front">${f}${i < pairs.length - 1 ? '<span class="curl"></span>' : ""}</div><div class="face back">${b}</div>`;
       book.appendChild(leaf);
       S.leaves.push(leaf);
@@ -218,6 +241,7 @@ export function createFlipBook(opts: {
     leaf.classList.add("turning");
     leaf.style.zIndex = String(++zTop);
     leaf.classList.toggle("flipped", toFlipped);
+    sideAt(leaf, toFlipped, DUR / 2);
     settle(leaf);
   }
   function setFlipped(target: number, animate = true) {
@@ -226,7 +250,7 @@ export function createFlipBook(opts: {
     if (target === from) return renderUI();
     if (!animate) {
       S.flipped = target;
-      S.leaves.forEach((l, i) => { l.style.transition = "none"; l.classList.toggle("flipped", i < target); });
+      S.leaves.forEach((l, i) => { l.style.transition = "none"; l.classList.toggle("flipped", i < target); sideAt(l, i < target, 0); });
       updateZ();
       void book.offsetWidth;
       S.leaves.forEach((l) => (l.style.transition = ""));
@@ -358,7 +382,8 @@ export function createFlipBook(opts: {
     const flippedAmt = drag.dir! > 0 ? (dx < 0 ? amt : 0) : dx > 0 ? 1 - amt : 1;
     drag.amt = flippedAmt;
     drag.leaf.style.setProperty("--p", String(flippedAmt));
-    drag.leaf.style.transform = `rotateY(${-180 * flippedAmt}deg)`;
+    drag.leaf.style.transform = `perspective(2200px) rotateY(${-180 * flippedAmt}deg)`;
+    sideAt(drag.leaf, flippedAmt > 0.5, 0);
   };
   const onUp = (e: PointerEvent) => {
     if (!drag || e.pointerId !== drag.id) return;
@@ -384,7 +409,12 @@ export function createFlipBook(opts: {
     leaf.classList.remove("dragging");
     leaf.style.transform = "";
     leaf.style.removeProperty("--p");
-    leaf.classList.toggle("flipped", d.dir! > 0 ? commit : !commit);
+    const toFlipped = d.dir! > 0 ? commit : !commit;
+    leaf.classList.toggle("flipped", toFlipped);
+    // finish the face swap exactly when the release animation crosses 90°
+    const from = d.amt!, to = toFlipped ? 1 : 0;
+    if ((from - 0.5) * (to - 0.5) < 0) sideAt(leaf, toFlipped, easeInv((0.5 - from) / (to - from)) * DUR);
+    else sideAt(leaf, toFlipped, 0);
     if (commit) S.flipped += d.dir!;
     settle(leaf);
     renderUI();
@@ -433,7 +463,7 @@ export function createFlipBook(opts: {
       nextBtn.removeEventListener("click", onNext);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("hashchange", onHash);
-      S.leaves.forEach((l) => window.clearTimeout(l._t));
+      S.leaves.forEach((l) => { window.clearTimeout(l._t); window.clearTimeout(l._s); });
     },
   };
 }

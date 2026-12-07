@@ -8,14 +8,20 @@
 .seg button { background: none; border: 0; color: var(--gold-light); padding: 8px 11px; cursor: pointer; font: 600 .66rem var(--font-caps); letter-spacing: .14em; }
 .seg button[aria-pressed="true"] { background: var(--gold); color: var(--royal-ink); }
 
-.fb-stage { flex: 1; min-height: 480px; height: calc(100svh - var(--nav-h) - 190px); display: flex; align-items: center; justify-content: center; position: relative; perspective: 2600px; touch-action: pan-y; user-select: none; -webkit-user-select: none; overflow: hidden; }
-.book { position: relative; width: calc(var(--pw, 400px) * var(--cols, 2)); height: var(--ph, 560px); transform: translateX(var(--shift, 0px)); transition: transform .9s var(--ease); transform-style: preserve-3d; }
-.leaf { position: absolute; top: 0; left: var(--leaf-left); width: var(--pw); height: var(--ph); transform-origin: left center; transform-style: preserve-3d; transform: rotateY(0deg); transition: transform .95s cubic-bezier(.645,.045,.355,1), visibility 0s; cursor: grab; }
-.leaf.flipped { transform: rotateY(-180deg); }
+.fb-stage { flex: 1; min-height: 480px; height: calc(100svh - var(--nav-h) - 190px); display: flex; align-items: center; justify-content: center; position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; overflow: hidden; }
+.book { position: relative; width: calc(var(--pw, 400px) * var(--cols, 2)); height: var(--ph, 560px); transform: translateX(var(--shift, 0px)); transition: transform .9s var(--ease);
+  /* the book stays flat (no preserve-3d): each leaf is its own 3D scene, so z-index orders the leaves
+     reliably — Safari ignores z-index between siblings in a shared preserve-3d context */ }
+.leaf { position: absolute; top: 0; left: var(--leaf-left); width: var(--pw); height: var(--ph); transform-origin: left center; transform-style: preserve-3d;
+  /* perspective is part of each leaf's own transform, so it works whatever the ancestors do (WebKit-safe) */
+  transform: perspective(2200px) rotateY(0deg); transition: transform .95s cubic-bezier(.645,.045,.355,1), visibility 0s; cursor: grab; }
+.leaf.flipped { transform: perspective(2200px) rotateY(-180deg); }
 .leaf.dragging { transition: none; cursor: grabbing; }
 .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
 .face.back { transform: rotateY(180deg); }
-.leaf.flipped .face.front, .leaf:not(.flipped) .face.back { pointer-events: none; } /* hidden faces stay hit-testable in Chrome */
+/* the engine shows exactly one face per leaf and swaps it at 90°; we don't rely on backface-visibility
+   (iOS Safari can leak layered children of a hidden face). visibility:hidden also stops hit-testing. */
+.leaf.side-front .face.back, .leaf.side-back .face.front { visibility: hidden; }
 .face::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .95s cubic-bezier(.645,.045,.355,1); }
 .face.front::after { background: linear-gradient(90deg, rgba(0,0,0,.45), rgba(0,0,0,.05)); }
 .face.back::after { background: linear-gradient(270deg, rgba(0,0,0,.45), rgba(0,0,0,.05)); opacity: .9; }
@@ -77,9 +83,9 @@
 .page.cover .frame::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(201,162,74,.45); }
 .cover-arch { position: absolute; left: 15%; right: 15%; top: 11%; height: 60%; color: var(--gold); }
 .cover-arch svg { width: 100%; height: 100%; overflow: visible; }
-.cover-inner { position: relative; z-index: 1; width: 64%; margin-top: -8%; }
+.cover-inner { position: relative; width: 64%; margin-top: -8%; } /* no z-index/filter: keeps it in the face's own layer */
 .cover-inner.back { width: 52%; margin: 0; }
-.cover-inner img { width: 100%; height: auto; filter: drop-shadow(0 3px 8px rgba(0,0,0,.35)); }
+.cover-inner img { width: 100%; height: auto; }
 .cover-inner .zhname { font-weight: 600; font-size: 1.45em; letter-spacing: .5em; margin: .9em 0 .1em; padding-left: .5em; }
 .cover-inner .alc { font: italic 400 2em var(--font-display); color: var(--gold-light); }
 .cover-inner .alc-zh { font-size: .78em; letter-spacing: .6em; color: var(--gold); padding-left: .6em; }
