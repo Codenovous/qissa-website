@@ -18,7 +18,7 @@ npm run lint
 | Address, hours, phone, WhatsApp, booking link, map | `src/content/site.ts` |
 | Photos (which image goes where) | `src/content/photos.ts` + files in `public/images/` |
 | UI text EN / 中文 | `src/dictionaries/en.ts`, `src/dictionaries/zh-hant.ts` |
-| Theme tokens (lapis & gold) | `src/app/globals.css` |
+| Colour theme (maroon ⇄ lapis) | `src/content/theme.ts` → `ACTIVE_THEME` (shared tokens in `src/app/globals.css`) |
 | Flip-book engine | `src/lib/flipbook.ts` (+ `src/components/FlipBook.tsx`, `flipbook.css`) |
 
 Pages: home, menu, story, reservations, private-dining, gallery, contact, privacy.

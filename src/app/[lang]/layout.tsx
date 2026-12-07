@@ -5,6 +5,7 @@ import "../globals.css";
 import { getDictionary, hasLocale, HTML_LANG, LOCALES } from "@/lib/i18n";
 import { pageMeta, restaurantJsonLd } from "@/lib/seo";
 import { siteUrl } from "@/content/site";
+import { ACTIVE_THEME, palette, themeVars } from "@/content/theme";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ArchClipDefs } from "@/components/Arch";
@@ -20,7 +21,7 @@ export async function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
 }
 
-export const viewport: Viewport = { themeColor: "#0e1847", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: palette().royalDeep, width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
@@ -40,7 +41,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   if (!hasLocale(lang)) notFound();
   const d = getDictionary(lang);
   return (
-    <html lang={HTML_LANG[lang]} className={`${cormorant.variable} ${cinzel.variable} ${garamond.variable} ${notoTC.variable}`} suppressHydrationWarning>
+    <html lang={HTML_LANG[lang]} className={`${cormorant.variable} ${cinzel.variable} ${garamond.variable} ${notoTC.variable}`} data-theme={ACTIVE_THEME} style={themeVars()} suppressHydrationWarning>
       <head>
         {/* lets CSS show the server-rendered menu list only when JavaScript is unavailable */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

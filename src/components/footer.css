@@ -1,6 +1,6 @@
 .site-footer { position: relative; isolation: isolate; padding: 64px 0 40px; text-align: center; border-top: 1px solid rgba(201,162,74,.3); }
 /* soften the fleuron pattern behind the text: blur + a lapis veil */
-.site-footer::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 50% 55%, rgba(14,24,71,.78) 0%, rgba(14,24,71,.6) 55%, rgba(14,24,71,.42) 100%); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.site-footer::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 50% 55%, rgba(var(--deep-rgb),.78) 0%, rgba(var(--deep-rgb),.6) 55%, rgba(var(--deep-rgb),.42) 100%); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 .site-footer .f-logo { width: 130px; height: auto; margin: 0 auto 6px; }
 .site-footer .f-zh { color: var(--gold-light); letter-spacing: .5em; padding-left: .5em; }
 .site-footer .f-tag { font: 600 .66rem/2 var(--font-caps); letter-spacing: .3em; color: var(--ivory); opacity: .8; text-transform: uppercase; }

@@ -1,11 +1,9 @@
 /* ==========================================================================
-   QISSA 藏梵軒 — Lapis & Gold design tokens
+   QISSA 藏梵軒 — design tokens
+   Theme colours (--royal*, --accent, --deep-rgb, --ink-rgb) are injected on <html>
+   from src/content/theme.ts (ACTIVE_THEME). Gold, parchment and ink are shared.
    ========================================================================== */
 :root {
-  --royal: #1b2d72;        /* lapis lazuli — primary surface */
-  --royal-deep: #0e1847;   /* night lapis */
-  --royal-ink: #0a1236;
-  --accent: #8e1f2c;       /* pomegranate — prices, small highlights */
   --gold: #c9a24a;
   --gold-light: #e9d29a;
   --gold-dark: #9a7631;
@@ -106,7 +104,7 @@ a { color: inherit; }
 /* arch frames (image windows) */
 .arch-frame { position: relative; aspect-ratio: 3/4; color: var(--gold); }
 .arch-frame > svg { position: absolute; inset: -8px; width: calc(100% + 16px); height: calc(100% + 16px); overflow: visible; pointer-events: none; }
-.arch-frame .win { position: absolute; inset: 0; clip-path: url(#qissa-arch-clip); background: linear-gradient(160deg, #2a3a85, #0e1847); display: grid; place-items: center; text-align: center; color: var(--gold-light); overflow: hidden; }
+.arch-frame .win { position: absolute; inset: 0; clip-path: url(#qissa-arch-clip); background: linear-gradient(160deg, var(--royal-light), var(--royal-deep)); display: grid; place-items: center; text-align: center; color: var(--gold-light); overflow: hidden; }
 .arch-frame .win img { width: 100%; height: 100%; object-fit: cover; }
 .arch-frame .win .lbl { font: italic 1.05rem var(--font-display); opacity: .85; padding: 0 16%; display: grid; gap: 8px; justify-items: center; }
 .parchment .arch-frame { color: var(--gold-dark); }
@@ -127,6 +125,6 @@ a { color: inherit; }
 .tile::after { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(233,210,154,.35); pointer-events: none; }
 .tile img, .tile video { transition: transform 1.2s var(--ease); }
 .tile:hover img, .tile:hover video { transform: scale(1.05); }
-.tile-badge { position: absolute; right: 10px; top: 10px; z-index: 2; width: 26px; height: 26px; border-radius: 50%; background: rgba(10,18,54,.6); color: var(--gold-light); font-size: 10px; display: grid; place-items: center; }
+.tile-badge { position: absolute; right: 10px; top: 10px; z-index: 2; width: 26px; height: 26px; border-radius: 50%; background: rgba(var(--ink-rgb),.6); color: var(--gold-light); font-size: 10px; display: grid; place-items: center; }
 .ig-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
 @media (max-width: 760px) { .ig-strip { grid-template-columns: repeat(3, 1fr); gap: 8px; } }

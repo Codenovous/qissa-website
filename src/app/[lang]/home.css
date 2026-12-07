@@ -1,5 +1,5 @@
 .hero { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; overflow: hidden; padding: calc(var(--nav-h) + 30px) 20px 28px; position: relative; }
-.hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(5,8,30,.65) 100%); pointer-events: none; }
+.hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(var(--ink-rgb),.7) 100%); pointer-events: none; }
 /* width tracks viewport height too, so logo + tagline + buttons fit above the fold on short screens */
 .hero-inner { position: relative; z-index: 2; width: clamp(250px, calc((100svh - 480px) * 1.45), min(560px, 92vw)); }
 .hero-arch { position: absolute; inset: -9% -14% -4%; width: 128%; height: 113%; color: var(--gold); opacity: .9; overflow: visible; }

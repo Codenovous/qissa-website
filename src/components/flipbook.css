@@ -106,7 +106,7 @@
 .filler-motif { width: 42%; color: var(--gold-dark); opacity: .6; }
 
 /* controls */
-.nav-arrow { position: absolute; top: 50%; translate: 0 -50%; z-index: 5; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--gold); background: rgba(10,16,50,.55); color: var(--gold-light); cursor: pointer; display: grid; place-items: center; transition: background .3s, opacity .3s; }
+.nav-arrow { position: absolute; top: 50%; translate: 0 -50%; z-index: 5; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--gold); background: rgba(var(--ink-rgb),.55); color: var(--gold-light); cursor: pointer; display: grid; place-items: center; transition: background .3s, opacity .3s; }
 .nav-arrow:hover { background: var(--gold); color: var(--royal-ink); }
 .nav-arrow:disabled { opacity: .25; pointer-events: none; }
 .nav-arrow.prev { left: clamp(8px, 3vw, 40px); }
