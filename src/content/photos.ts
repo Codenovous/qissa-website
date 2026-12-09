@@ -32,13 +32,27 @@ export const PHOTOS = {
   },
 
   // signature dishes (keys = menu item ids)
-  "galouti-kebab": { src: null, alt: "Galouti Kebab", need: "Dish photo, 1200×1600 (portrait)" },
+  "galouti-kebab": {
+    src: "/images/galouti-kebab.jpg", w: 1200, h: 1800, position: "50% 60%",
+    alt: "Galouti Kebab: minced lamb patties on mini parathas with mint chutney", need: "",
+  },
+  "signature-murgh-malai-tikka": {
+    src: "/images/murgh-malai-tikka.jpg", w: 1200, h: 1800, position: "45% 50%",
+    alt: "Signature Murgh Malai Tikka, charred in the tandoor", need: "",
+  },
+  "paneer-kebab-sultani": {
+    src: "/images/paneer-kebab-sultani.jpg", w: 1200, h: 1800, position: "55% 55%",
+    alt: "Paneer Kebab Sultani with saffron marinade", need: "",
+  },
   "shahi-pani-puri": {
     src: "/images/shahi-pani-puri.jpg", w: 1170, h: 1463, position: "50% 65%",
     alt: "Shahi Pani Puri served over shot glasses of house-made waters", need: "",
   },
   "dal-bukhara": { src: null, alt: "Dal Bukhara", need: "Dish photo, 1200×1600" },
-  "darbar-gosht-biryani": { src: null, alt: "Darbar Gosht Biryani in its sealed clay pot", need: "Dish photo, 1200×1600" },
+  "darbar-gosht-biryani": {
+    src: "/images/darbar-biryani.jpg", w: 1200, h: 1800, position: "50% 55%",
+    alt: "Darbar biryani served in its clay pot", need: "",
+  },
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof PHOTOS;
@@ -49,20 +63,32 @@ const roseVideo: Photo = {
 };
 const drinkRose: Photo = { src: "/images/drink-rose.jpg", w: 1170, h: 1463, alt: "Rose-petal drink in the dining room at Qissa", need: "" };
 const drinkPom: Photo = { src: "/images/drink-pomegranate.jpg", w: 1170, h: 1462, alt: "Pomegranate and mint cooler", need: "" };
+const chickenTikka: Photo = { src: "/images/chicken-tikka.jpg", w: 1200, h: 1800, position: "50% 50%", alt: "Tandoor-fired chicken tikka with mint chutney", need: "" };
+const drinkSparkler: Photo = { src: "/images/drink-rose-sparkler.jpg", w: 1200, h: 1800, position: "50% 40%", alt: "A rose-petal sparkling drink by lamplight", need: "" };
+const drinkAmber: Photo = { src: "/images/drink-amber.jpg", w: 1200, h: 1800, position: "50% 50%", alt: "An amber house drink with an orange twist", need: "" };
+const drinkLassi: Photo = { src: "/images/drink-mango-lassi.jpg", w: 1200, h: 1800, position: "50% 50%", alt: "A tall mango drink at the table", need: "" };
 const drinkMango: Photo = { src: "/images/drink-mango.jpg", w: 1170, h: 1170, alt: "A chilled mango drink by lamplight", need: "" };
 
 /** Home page "From our Instagram" strip */
-export const INSTAGRAM_STRIP: Photo[] = [roseVideo, PHOTOS["shahi-pani-puri"], drinkRose, PHOTOS.peacock, drinkPom, drinkMango];
+export const INSTAGRAM_STRIP: Photo[] = [roseVideo, PHOTOS["galouti-kebab"], PHOTOS["shahi-pani-puri"], PHOTOS.peacock, PHOTOS["darbar-gosht-biryani"], drinkSparkler];
 
 /** Gallery page; empty slots are only shown in dev/preview as reminders */
 export const GALLERY: Photo[] = [
   PHOTOS.peacock,
-  PHOTOS["shahi-pani-puri"],
+  PHOTOS["galouti-kebab"],
   roseVideo,
+  PHOTOS["signature-murgh-malai-tikka"],
   PHOTOS.privateDining,
+  PHOTOS["shahi-pani-puri"],
+  drinkSparkler,
+  PHOTOS["darbar-gosht-biryani"],
+  PHOTOS["paneer-kebab-sultani"],
   drinkRose,
-  drinkPom,
+  chickenTikka,
+  drinkAmber,
   PHOTOS.entrance,
+  drinkPom,
+  drinkLassi,
   drinkMango,
-  { src: null, alt: "Signature dishes", need: "More dish photos (kebabs, curries, biryani), 1600×1600" },
+  { src: null, alt: "Curries", need: "Curry photos (Butter Chicken, Rogan Josh, Dal Bukhara), 1200×1600" },
 ];

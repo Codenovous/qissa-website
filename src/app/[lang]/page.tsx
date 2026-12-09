@@ -10,7 +10,7 @@ import { PhotoSlot, PhotoTile } from "@/components/PhotoSlot";
 import { VisitInfo } from "@/components/VisitInfo";
 import "./home.css";
 
-const SIGNATURES = ["galouti-kebab", "shahi-pani-puri", "dal-bukhara", "darbar-gosht-biryani"] as const;
+const SIGNATURES = ["galouti-kebab", "shahi-pani-puri", "signature-murgh-malai-tikka", "darbar-gosht-biryani"] as const;
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;

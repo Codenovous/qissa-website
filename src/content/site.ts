@@ -43,7 +43,13 @@ export const SITE = {
   /** Digits only with country code, e.g. "85366000000" — used for wa.me links */
   whatsapp: null as string | null,
   email: null as string | null,
-  hours: null as OpeningHours[] | null,
+  hours: [
+    {
+      days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "11:00", closes: "23:00",
+      label: { en: "Open daily", "zh-hant": "每日營業" },
+    },
+  ] as OpeningHours[] | null,
   /** External booking platform URL (TableCheck, SevenRooms, Chope…), if any */
   bookingUrl: null as string | null,
   /** e.g. "10% service charge applies" */
