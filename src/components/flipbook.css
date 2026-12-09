@@ -109,7 +109,10 @@
 .center-col p { margin: 0; color: var(--ink-soft); }
 .center-col .small { font-size: .8em; }
 .center-col .thanks-zh { letter-spacing: .4em; color: var(--accent); }
-.filler-motif { width: 42%; color: var(--gold-dark); opacity: .6; }
+.filler { gap: 1.1em; }
+.filler-art { width: min(62%, 30vh); height: auto; color: var(--gold-dark); overflow: visible; }
+.filler-quote { font: italic 1.15em/1.4 var(--font-display); color: var(--ink-soft); max-width: 80%; }
+.filler-quote.zh { font-style: normal; font-size: .95em; letter-spacing: .25em; color: var(--accent); }
 
 /* controls */
 .nav-arrow { position: absolute; top: 50%; translate: 0 -50%; z-index: 5; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--gold); background: rgba(var(--ink-rgb),.55); color: var(--gold-light); cursor: pointer; display: grid; place-items: center; transition: background .3s, opacity .3s; }

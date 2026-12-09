@@ -12,6 +12,8 @@ export type BookLang = "both" | "en" | "zh";
 export type BookLabels = {
   cover: string; contents: string; chapters: string; welcome: string; continued: string;
   thankYou: string; backCover: string; open: string; notes: string; allergyEn: string; allergyZh: string;
+  /** spread-mode filler page (keeps the page count even): framed photo + a line of copy */
+  fillerImage: string; fillerAlt: string; fillerEn: string; fillerZh: string;
   pricesNote: string; reserve: string; reserveHref: string;
   formatPages: (a: number, b: number, total: number) => string;
   formatPage: (a: number, total: number) => string;
@@ -139,9 +141,19 @@ export function createFlipBook(opts: {
       </div>`,
       n,
     );
+  const fillerArch = archPath(200, 300, 6, false);
   const fillerHTML = (n: number) =>
     paperShell(
-      `<div class="center-col"><svg class="filler-motif" viewBox="0 0 200 300" aria-hidden="true"><path d="${archPath(200, 300, 6)}" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><p class="small"><i>${L.notes}</i></p></div>`,
+      `<div class="center-col filler">
+        <svg class="filler-art" viewBox="-10 -10 220 320" role="img" aria-label="${L.fillerAlt}">
+          <defs><clipPath id="fb-filler-${n}"><path d="${fillerArch}"/></clipPath></defs>
+          <image href="${L.fillerImage}" x="0" y="0" width="200" height="300" preserveAspectRatio="xMidYMid slice" clip-path="url(#fb-filler-${n})"/>
+          <path d="${fillerArch}" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="${fillerArch}" fill="none" stroke="currentColor" stroke-width=".6" opacity=".55" transform="translate(-6 -6) scale(1.06 1.04)"/>
+        </svg>
+        <p class="filler-quote en-opt"><i>${L.fillerEn}</i></p>
+        <p class="filler-quote zh zh-opt">${L.fillerZh}</p>
+      </div>`,
       n,
     );
 
