@@ -66,7 +66,6 @@ const drinkPom: Photo = { src: "/images/drink-pomegranate.jpg", w: 1170, h: 1462
 const chickenTikka: Photo = { src: "/images/chicken-tikka.jpg", w: 1200, h: 1800, position: "50% 50%", alt: "Tandoor-fired chicken tikka with mint chutney", need: "" };
 const drinkSparkler: Photo = { src: "/images/drink-rose-sparkler.jpg", w: 1200, h: 1800, position: "50% 40%", alt: "A rose-petal sparkling drink by lamplight", need: "" };
 const drinkAmber: Photo = { src: "/images/drink-amber.jpg", w: 1200, h: 1800, position: "50% 50%", alt: "An amber house drink with an orange twist", need: "" };
-const drinkLassi: Photo = { src: "/images/drink-mango-lassi.jpg", w: 1200, h: 1800, position: "50% 50%", alt: "A tall mango drink at the table", need: "" };
 const drinkMango: Photo = { src: "/images/drink-mango.jpg", w: 1170, h: 1170, alt: "A chilled mango drink by lamplight", need: "" };
 
 /** Home page "From our Instagram" strip */
@@ -88,6 +87,5 @@ export const GALLERY: Photo[] = [
   drinkAmber,
   PHOTOS.entrance,
   drinkPom,
-  drinkLassi,
   drinkMango,
 ];
