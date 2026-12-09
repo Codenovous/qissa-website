@@ -161,6 +161,8 @@ const zhHant: typeof en = {
     sendEmail: "透過電郵發送",
     formNote: "您的查詢將於 WhatsApp 或電郵應用程式中開啟，隨時可發送。",
     enquiryHeading: "私人宴會查詢",
+    callTitle: "與我們籌劃您的盛宴",
+    callText: "歡迎致電我們的團隊，商討日期、人數及為您度身訂製的宴席。",
   },
   gallery: {
     eyebrow: "相集",

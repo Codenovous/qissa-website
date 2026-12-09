@@ -162,6 +162,8 @@ const en = {
     sendEmail: "Send via email",
     formNote: "Your enquiry opens in WhatsApp or your email app, ready to send.",
     enquiryHeading: "Private dining enquiry",
+    callTitle: "Plan your occasion with us",
+    callText: "Call our team to talk through dates, guest numbers and a feast for your occasion.",
   },
   gallery: {
     eyebrow: "Gallery",

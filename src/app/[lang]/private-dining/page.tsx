@@ -34,8 +34,22 @@ export default async function PrivateDining({ params }: PageProps<"/[lang]/priva
           <PhotoSlot photo={PHOTOS.privateDining} comingLabel={d.common.photoComing} className="rv" />
           <div className="prose rv">
             <div className="eyebrow">{p.eyebrow}</div>
-            <h2>{p.formTitle}</h2>
-            <EnquiryForm labels={p} whatsapp={SITE.whatsapp} email={SITE.email} />
+            {SITE.whatsapp || SITE.email ? (
+              <>
+                <h2>{p.formTitle}</h2>
+                <EnquiryForm labels={p} whatsapp={SITE.whatsapp} email={SITE.email} />
+              </>
+            ) : (
+              <>
+                <h2>{p.callTitle}</h2>
+                <p>{p.callText}</p>
+                {SITE.phone && (
+                  <div className="btn-row">
+                    <a className="btn ink" href={`tel:${SITE.phone.replace(/\s/g, "")}`}>{d.common.call} {SITE.phone}</a>
+                  </div>
+                )}
+              </>
+            )}
           </div>
         </div>
       </section>

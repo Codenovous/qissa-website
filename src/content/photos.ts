@@ -90,5 +90,4 @@ export const GALLERY: Photo[] = [
   drinkPom,
   drinkLassi,
   drinkMango,
-  { src: null, alt: "Curries", need: "Curry photos (Butter Chicken, Rogan Josh, Dal Bukhara), 1200×1600" },
 ];

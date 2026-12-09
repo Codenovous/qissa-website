@@ -7,7 +7,11 @@ import { PHOTOS } from "@/content/photos";
 import { PageHero } from "@/components/PageHero";
 import { PhotoSlot } from "@/components/PhotoSlot";
 import { Placeholder } from "@/components/Placeholder";
+import { Divider } from "@/components/Arch";
 import "../../inner.css";
+
+/** Chef section is hidden until the client sends the chef's name, story and portrait. Set to true (and fill dictionaries story.chefText + PHOTOS.storyChef) to show it. */
+const SHOW_CHEF = false;
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/story">): Promise<Metadata> {
   const { lang } = await params;
@@ -37,20 +41,34 @@ export default async function Story({ params }: PageProps<"/[lang]/story">) {
           </div>
         </div>
       </section>
-      <section className="sec jali">
-        <div className="wrap prose-grid flip">
-          <div className="prose rv">
-            <div className="eyebrow">{s.eyebrow}</div>
-            <h2>{s.chefTitle}</h2>
-            <p><Placeholder need="chef name, background & photo" soon={s.chefText} /></p>
-            <div className="btn-row">
+      {SHOW_CHEF ? (
+        <section className="sec jali">
+          <div className="wrap prose-grid flip">
+            <div className="prose rv">
+              <div className="eyebrow">{s.eyebrow}</div>
+              <h2>{s.chefTitle}</h2>
+              <p><Placeholder need="chef name, background & photo" soon={s.chefText} /></p>
+              <div className="btn-row">
+                <Link className="btn solid" href={href(lang, "/reservations")}>{d.common.reserveTable}</Link>
+                <Link className="btn" href={href(lang, "/menu")}>{d.common.openMenu}</Link>
+              </div>
+            </div>
+            <PhotoSlot photo={PHOTOS.storyChef} comingLabel={d.common.photoComing} className="rv" />
+          </div>
+        </section>
+      ) : (
+        <section className="sec jali">
+          <div className="wrap head rv" style={{ marginBottom: 0 }}>
+            <div className="eyebrow">{d.reserve.eyebrow}</div>
+            <h2>{d.reserve.title}</h2>
+            <Divider light />
+            <div className="btn-row" style={{ justifyContent: "center", marginTop: 28 }}>
               <Link className="btn solid" href={href(lang, "/reservations")}>{d.common.reserveTable}</Link>
               <Link className="btn" href={href(lang, "/menu")}>{d.common.openMenu}</Link>
             </div>
           </div>
-          <PhotoSlot photo={PHOTOS.storyChef} comingLabel={d.common.photoComing} className="rv" />
-        </div>
-      </section>
+        </section>
+      )}
     </>
   );
 }

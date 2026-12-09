@@ -30,7 +30,6 @@ export function EnquiryForm({ labels, whatsapp, email }: { labels: Labels; whats
       <div className="actions">
         {wa && <a className="btn ink" href={wa} target="_blank" rel="noopener noreferrer" aria-disabled={!ready}>{labels.sendWhatsapp}</a>}
         {mail && <a className="btn ink" href={mail} aria-disabled={!ready}>{labels.sendEmail}</a>}
-        {!wa && !mail && <span className="ph">needed: WhatsApp number or email to receive enquiries</span>}
       </div>
       <p className="hint">{labels.formNote}</p>
     </form>
